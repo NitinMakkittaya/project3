@@ -1,0 +1,66 @@
+:root {
+    --govt-blue: #003366;
+    --govt-blue-light: #00509e;
+    --sand-bg: #fdfbf7;
+    --text-main: #2c3e50;
+    --text-muted: #596b7d;
+    --border-color: #e2e8f0;
+}
+
+body {
+    background-color: var(--sand-bg);
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text-main);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, .navbar-brand, .official-font {
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    color: var(--govt-blue);
+}
+
+/* Institutional Navbar */
+.navbar {
+    background-color: var(--govt-blue) !important;
+    border-bottom: 3px solid #d4af37;
+    padding: 1rem 0;
+}
+.navbar-brand { color: #ffffff !important; font-size: 1.4rem; letter-spacing: 0.5px; }
+.nav-link { font-weight: 500; font-size: 0.95rem; color: #e2e8f0 !important; margin: 0 8px; transition: 0.2s; }
+.nav-link:hover, .nav-link.active { color: #ffffff !important; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Clean, flat cards */
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+.card-header { background-color: var(--govt-blue); color: white; border-bottom: none; border-radius: 3px 3px 0 0 !important; }
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--govt-blue);
+    border: none; border-radius: 3px; font-weight: 600; padding: 10px 20px;
+    transition: background-color 0.2s;
+}
+.btn-primary:hover { background-color: var(--govt-blue-light); }
+
+/* Landing Page Hero */
+.hero-section {
+    background: linear-gradient(rgba(0, 51, 102, 0.9), rgba(0, 51, 102, 0.8)), url('https://images.unsplash.com/photo-1600028458928-86f7b11d95c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+    color: white; padding: 100px 0; text-align: center; border-bottom: 5px solid #d4af37;
+}
+.hero-title { font-size: 3rem; margin-bottom: 20px; color: white; text-shadow: 1px 1px 4px rgba(0,0,0,0.5); }
+.hero-subtitle { font-size: 1.2rem; font-family: 'Inter', sans-serif; font-weight: 300; max-width: 800px; margin: 0 auto 30px; }
+
+/* Info Sections */
+.info-box { border-left: 4px solid var(--govt-blue); padding-left: 20px; margin-bottom: 30px; }
+.stat-box { background: #fff; padding: 20px; border: 1px solid var(--border-color); text-align: center; border-radius: 4px; }
+
+/* Simple Fade-In utility for JS */
+.fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }

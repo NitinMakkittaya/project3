@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5 fade-up">
+    <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+        <h2 class="official-font text-dark"><i class="fas fa-user-shield me-2"></i> Administrator Dashboard</h2>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">Terminate Session</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-1">
+                <div class="card-header bg-dark text-white">Add Monitored Site</div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('dashboard') }}">
+                        <input type="text" name="name" class="form-control mb-2" placeholder="Site Name" required>
+                        <input type="number" step="any" name="lat" class="form-control mb-2" placeholder="Latitude" required>
+                        <input type="number" step="any" name="lon" class="form-control mb-2" placeholder="Longitude" required>
+                        <select name="soil_type" class="form-select mb-2" required>
+                            <option value="sandy">Sandy</option><option value="clay">Clay</option><option value="loamy">Loamy</option>
+                        </select>
+                        <input type="number" name="elevation" class="form-control mb-3" placeholder="Elevation (m)" required>
+                        <button type="submit" class="btn btn-primary w-100">Register Site</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-1">
+                <div class="card-header bg-dark text-white">Registered Heritage Sites</div>
+                <ul class="list-group list-group-flush">
+                    {% for site in sites %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>{{ site.name }}</strong>
+                            <span class="text-muted small d-block">Lat: {{ site.lat }}, Lon: {{ site.lon }} | Base: {{ site.soil_type | title }}</span>
+                        </div>
+                        
+                        <form action="{{ url_for('delete_site', site_id=site.id) }}" method="POST" class="m-0" onsubmit="return confirm('Are you sure you want to permanently delete {{ site.name }}?');">
+                            <button type="submit" class="btn btn-danger btn-sm rounded-1">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                        
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

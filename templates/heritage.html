@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5 fade-up">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            
+            <div class="card mb-5 border-0 shadow-sm rounded-1 fade-up">
+                <div class="card-header p-4" style="background-color: var(--govt-blue); border-bottom: 3px solid #d4af37;">
+                    <h3 class="mb-1 official-font text-white"><i class="fas fa-microscope me-2 text-light"></i> Material Physics Engine</h3>
+                    <p class="mb-0 text-light opacity-75" style="font-size: 0.9rem;">
+                        Execute structural degradation analysis (Thermal Shock, Erosion, Freeze-Thaw) via live physics thresholds.
+                    </p>
+                </div>
+                <div class="card-body p-4 p-md-5 bg-white">
+                    
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 1px;">Site Identifier</label>
+                            <input type="text" name="site_name" class="form-control rounded-1 py-2" required placeholder="e.g. Hampi Chariot" value="{{ request.form.site_name }}">
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 1px;">Latitude</label>
+                                <input type="number" step="any" name="lat" class="form-control rounded-1 py-2" required placeholder="15.3350" value="{{ request.form.lat }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 1px;">Longitude</label>
+                                <input type="number" step="any" name="lon" class="form-control rounded-1 py-2" required placeholder="76.4600" value="{{ request.form.lon }}">
+                            </div>
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 0.8rem; letter-spacing: 1px;">Primary Structural Material</label>
+                            <select name="material" class="form-select rounded-1 py-2">
+                                <option value="stone_soft" {% if request.form.material == 'stone_soft' %}selected{% endif %}>Porous Stone (Sandstone / Limestone)</option>
+                                <option value="stone_hard" {% if request.form.material == 'stone_hard' %}selected{% endif %}>Hard Stone (Granite / Basalt)</option>
+                                <option value="adobe" {% if request.form.material == 'adobe' %}selected{% endif %}>Fragile Earth (Adobe / Mudbrick)</option>
+                                <option value="wood" {% if request.form.material == 'wood' %}selected{% endif %}>Organic (Wood / Timber)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-3 fw-bold text-uppercase rounded-1" style="letter-spacing: 1px;">
+                            <i class="fas fa-cogs me-2"></i> Execute Analysis
+                        </button>
+                    </form>
+
+                    {% if error %}
+                    <div class="alert alert-danger mt-4 rounded-1 border-0 shadow-sm">
+                        <i class="fas fa-exclamation-triangle me-2"></i> <strong>System Error:</strong> {{ error }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if report %}
+            <div class="card border-0 rounded-1 shadow-sm fade-up" style="background-color: var(--govt-blue); color: white;">
+                <div class="card-body p-5">
+                    <div class="text-center border-bottom border-secondary pb-4 mb-4">
+                        <h5 class="text-uppercase text-light opacity-75 mb-1" style="letter-spacing: 2px; font-size: 0.8rem;">Physics Engine Diagnostic Output</h5>
+                        <h2 class="official-font text-white mb-0" style="color: #d4af37 !important;">{{ report.site }}</h2>
+                    </div>
+                    
+                    <div class="row text-center g-4">
+                        
+                        <div class="col-md-4">
+                            <div class="p-4 rounded-1 h-100 bg-white text-dark border-start border-4 {% if 'CRITICAL' in report.analysis.thermal_status %}border-danger{% else %}border-success{% endif %}">
+                                <small class="text-uppercase fw-bold text-muted d-block mb-1" style="font-size: 0.70rem;">Thermal Stress (Hooke's Law)</small>
+                                <h2 class="display-6 fw-bold mb-1 text-dark">{{ report.analysis.thermal_stress }}<span class="fs-6 text-muted ms-1">MPa</span></h2>
+                                <p class="small text-muted mb-3 fw-bold">ΔT: {{ report.analysis.thermal_val }}°C</p>
+                                <span class="badge rounded-1 px-3 py-2 w-100 {% if 'CRITICAL' in report.analysis.thermal_status %}bg-danger{% else %}bg-success{% endif %}" style="font-size: 0.75rem;">
+                                    {{ report.analysis.thermal_status }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="p-4 rounded-1 h-100 bg-white text-dark border-start border-4 {% if 'SEVERE' in report.analysis.erosion_status %}border-danger{% elif 'ELEVATED' in report.analysis.erosion_status %}border-warning{% else %}border-success{% endif %}">
+                                <small class="text-uppercase fw-bold text-muted d-block mb-1" style="font-size: 0.70rem;">Kinematic Erosion Index</small>
+                                <h2 class="display-6 fw-bold mb-1 text-dark">{{ report.analysis.erosion_index }}</h2>
+                                <p class="small text-muted mb-3 fw-bold">Rainfall: {{ report.analysis.rain_val }} mm</p>
+                                <span class="badge rounded-1 px-3 py-2 w-100 text-white {% if 'SEVERE' in report.analysis.erosion_status %}bg-danger{% elif 'ELEVATED' in report.analysis.erosion_status %}bg-warning text-dark{% else %}bg-success{% endif %}" style="font-size: 0.75rem;">
+                                    {{ report.analysis.erosion_status }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="p-4 rounded-1 h-100 bg-white text-dark border-start border-4 border-info">
+                                <small class="text-uppercase fw-bold text-muted d-block mb-1" style="font-size: 0.70rem;">Historical Anomaly</small>
+                                <h2 class="display-6 fw-bold mb-1 text-info mt-3">{{ report.anomaly if report.anomaly else "N/A" }}</h2>
+                                <p class="small text-muted mb-3 fw-bold fst-italic">vs 365 days prior</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3 rounded-1 text-center" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <div class="row align-items-center">
+                            <div class="col-6 border-end border-light border-opacity-25">
+                                <small class="text-uppercase text-light opacity-75 d-block mb-1" style="font-size: 0.7rem; letter-spacing: 1px;">Volumetric Ice Wedging (Freeze-Thaw)</small>
+                                <span class="fw-bold {% if 'SEVERE' in report.analysis.freeze_thaw %}text-danger{% else %}text-white{% endif %}">{{ report.analysis.freeze_thaw }}</span>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-uppercase text-light opacity-75 d-block mb-1" style="font-size: 0.7rem; letter-spacing: 1px;">Material Physical Base</small>
+                                <span class="fw-bold text-white">{{ report.material }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

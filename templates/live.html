@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4 fade-up">
+    <div class="d-flex justify-content-between align-items-end border-bottom pb-3 mb-4">
+        <div>
+            <h2 class="official-font mb-0">Live Telemetry Feed</h2>
+            <small class="text-muted text-uppercase fw-bold" style="letter-spacing: 1px;">Status: Active Monitoring</small>
+        </div>
+        <span class="badge bg-dark rounded-1 px-3 py-2">ML Pipeline: Active</span>
+    </div>
+
+    <div class="row g-4">
+        {% for site in sites %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-top-0 border-start-0 border-end-0 border-bottom border-4" style="border-bottom-color: {{ site.color }} !important;">
+                <div class="card-header bg-white text-dark d-flex justify-content-between align-items-center py-3">
+                    <h5 class="mb-0 official-font">{{ site.name }}</h5>
+                    <span class="badge rounded-1" style="background-color: {{ site.color }};">{{ site.risk }} Risk</span>
+                </div>
+                
+                <div class="card-body bg-light">
+                    <table class="table table-sm table-borderless mb-3">
+                        <tr><td class="text-muted">Temperature:</td><td class="text-end fw-bold">{{ site.weather.temperature }}°C</td></tr>
+                        <tr><td class="text-muted">Humidity:</td><td class="text-end fw-bold">{{ site.weather.humidity }}%</td></tr>
+                        <tr><td class="text-muted">Precipitation:</td><td class="text-end fw-bold">{{ site.weather.precipitation }} mm</td></tr>
+                        <tr><td class="text-muted">Wind Speed:</td><td class="text-end fw-bold">{{ site.weather.wind_speed }} km/h</td></tr>
+                    </table>
+                    
+                    <button id="btn-{{ site.name.replace(' ', '_') }}" onclick="generatePDFAsync('{{ site.name }}')" class="btn btn-outline-secondary btn-sm w-100 rounded-1 fw-bold">
+                        <i class="fas fa-file-pdf text-danger"></i> Generate Async Report
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/async_pdf.js') }}"></script>
+{% endblock %}

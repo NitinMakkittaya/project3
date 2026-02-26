@@ -1,0 +1,13 @@
+flask
+flask-sqlalchemy
+flask-login
+celery
+redis
+pandas
+scikit-learn
+joblib
+opencv-python-headless
+numpy
+requests
+folium
+reportlab

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4 fade-up">
+    <div class="mb-4 border-bottom pb-3">
+        <h2 class="official-font mb-1">Geospatial Risk Overview</h2>
+        <p class="text-muted mb-0">National spatial distribution of climatic threats to monitored heritage sites.</p>
+    </div>
+
+    <div class="card mb-5 border-0 shadow-sm rounded-1 fade-up">
+        <div class="card-body p-1" style="background-color: #f8fafc; border: 1px solid var(--border-color);">
+            <div style="width: 100%; height: 500px; overflow: hidden;">
+                {{ map_html|safe }}
+            </div>
+        </div>
+    </div>
+
+    <h4 class="official-font mb-3 fade-up"><i class="fas fa-table me-2" style="color: var(--govt-blue);"></i> Regional Data Summary</h4>
+    <div class="card border-0 shadow-sm rounded-1 fade-up">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0 align-middle text-center">
+                    <thead style="background-color: var(--govt-blue); color: white; border-bottom: 3px solid #d4af37;">
+                        <tr>
+                            <th class="py-3 text-start px-4">Heritage Site</th>
+                            <th class="py-3">Geological Base</th>
+                            <th class="py-3">Current Temp</th>
+                            <th class="py-3">Precipitation</th>
+                            <th class="py-3">AI Threat Level</th>
+                        </tr>
+                    </thead>
+                    <tbody style="background-color: white;">
+                        {% for site in sites %}
+                        <tr>
+                            <td class="fw-bold text-start px-4 text-dark">{{ site.name }}</td>
+                            <td><span class="badge bg-light text-dark border">{{ site.soil_type | title }}</span></td>
+                            <td class="fw-bold">{{ site.weather.temperature }}°C</td>
+                            <td>{{ site.weather.precipitation }} mm</td>
+                            <td>
+                                <span class="badge rounded-1 px-3 py-2 text-white" style="background-color: {{ site.color }};">
+                                    {{ site.risk }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

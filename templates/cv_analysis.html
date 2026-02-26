@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5 fade-up">
+    <div class="text-center mb-5 border-bottom pb-4">
+        <h2 class="official-font text-dark"><i class="fas fa-camera-retro me-2" style="color: var(--govt-blue);"></i> Advanced Structural & Surface Analysis</h2>
+        <p class="text-muted">Multi-layered OpenCV processing for crack detection, mineral discoloration, and weathering texture variance.</p>
+    </div>
+
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm rounded-1 border-0" style="background-color: #f8fafc; border: 1px solid var(--border-color) !important;">
+                <form method="POST" enctype="multipart/form-data">
+                    <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 0.85rem;">Upload Diagnostic Image (.jpg, .png)</label>
+                    <input class="form-control mb-3 rounded-1 py-2" type="file" name="image" required>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold rounded-1 py-2">
+                        <i class="fas fa-microchip me-2"></i> Execute Vision Protocol
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% if result %}
+    <div class="row mt-4 text-center fade-up g-4">
+        <div class="col-md-5">
+            <h5 class="official-font text-muted border-bottom pb-2">Original Input Segment</h5>
+            <img src="{{ url_for('static', filename='uploads/' + result.original) }}" class="img-fluid border rounded-1 shadow-sm mt-2" style="max-height: 400px; object-fit: cover;">
+        </div>
+        
+        <div class="col-md-7">
+            <h5 class="official-font text-dark border-bottom pb-2">AI Spectro-Structural Mapping</h5>
+            <img src="{{ url_for('static', filename='uploads/' + result.analyzed) }}" class="img-fluid border border-2 border-dark rounded-1 shadow-sm mt-2 mb-4" style="max-height: 350px; object-fit: cover;">
+            
+            <div class="row text-start g-3">
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-1 bg-white shadow-sm h-100">
+                        <h6 class="text-danger fw-bold mb-1"><i class="fas fa-slash me-1"></i> Fissures (Red)</h6>
+                        <h3 class="mb-0">{{ result.damage }}%</h3>
+                        <small class="text-muted">Structural Loss</small>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-1 bg-white shadow-sm h-100">
+                        <h6 class="text-primary fw-bold mb-1"><i class="fas fa-tint me-1"></i> Discoloration (Blue)</h6>
+                        <h3 class="mb-0">{{ result.discoloration }}%</h3>
+                        <small class="text-muted">Mineral / Pollution</small>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="p-3 border rounded-1 bg-white shadow-sm h-100">
+                        <h6 class="text-secondary fw-bold mb-1"><i class="fas fa-mountain me-1"></i> Weathering</h6>
+                        <h3 class="mb-0">{{ result.roughness }}</h3>
+                        <small class="text-muted">Texture Variance</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert {% if result.severity == 'CRITICAL' %}alert-danger{% elif result.severity == 'MODERATE' %}alert-warning{% else %}alert-success{% endif %} mt-4 rounded-1 border-0 shadow-sm text-center">
+                <h5 class="fw-bold mb-0">Calculated Structural Status: <strong>{{ result.severity }}</strong></h5>
+            </div>
+
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
